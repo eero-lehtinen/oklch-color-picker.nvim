@@ -1,5 +1,5 @@
 *oklch-color-picker.nvim.txt*
-                             For NVIM v0.12.0    Last change: 2026 November 22
+                             For NVIM v0.12.0    Last change: 2026 December 04
 
 ==============================================================================
 Table of Contents                  *oklch-color-picker.nvim-table-of-contents*
@@ -330,7 +330,7 @@ range. E.g. `vec3%(()[%d.,%s]+()%)` will find `.1,.2,.2` from within the text
 whitespace characters. Remember to escape literal brackets like this: `%(`.
 
 
-WHY IS THE HIGHLIGHTING ASYNC AND JUST HOW FAST IS IT?*oklch-color-picker.nvim-why-is-the-highlighting-async-and-just-how-fast-is-it?*
+WHY IS THE HIGHLIGHTING ASYNC AND JUST HOW FAST IS IT? *oklch-color-picker.nvim-why-is-the-highlighting-async-and-just-how-fast-is-it?*
 
 I don’t like how an insignificant feature like color highlighting can hog CPU
 resources and cause lag, so this plugin tries to make it fast and unnoticeable.
