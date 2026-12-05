@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.0.7](https://github.com/eero-lehtinen/oklch-color-picker.nvim/compare/v5.0.6...v5.0.7) (2026-12-05)
+
+
+### Bug Fixes
+
+* make logging work before setup and truncate by display width ([02b056b](https://github.com/eero-lehtinen/oklch-color-picker.nvim/commit/02b056b8464759cad61beaa76ea7cb5bf839a08c))
+* update picker to 2.4.4 ([ed09c0b](https://github.com/eero-lehtinen/oklch-color-picker.nvim/commit/ed09c0bbd66ec948b5b22ba54d28083632814ac3))
+
 ## [5.0.6](https://github.com/eero-lehtinen/oklch-color-picker.nvim/compare/v5.0.5...v5.0.6) (2026-09-11)
 
 
