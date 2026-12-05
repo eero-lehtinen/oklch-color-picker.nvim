@@ -11,22 +11,33 @@ end
 ---@param fn_or_msg (fun(): string)|string
 ---@param level integer
 function M.log(fn_or_msg, level)
-  if level >= opts.log_level then
-    vim.schedule(function()
-      local msg = "oklch-color-picker: " .. (type(fn_or_msg) == "string" and fn_or_msg or fn_or_msg())
-
-      if level == vim.log.levels.INFO then
-        -- trim beginning until echospace
-        local max_len = vim.v.echospace
-        local len = msg:len()
-        if len > max_len then
-          msg = "<" .. msg:sub(len - max_len + 2)
-        end
-      end
-
-      vim.notify(msg, level)
-    end)
+  local log_level = opts and opts.log_level or vim.log.levels.INFO
+  if level < log_level then
+    return
   end
+
+  vim.schedule(function()
+    local msg = "oklch-color-picker: " .. (type(fn_or_msg) == "function" and fn_or_msg() or tostring(fn_or_msg))
+
+    -- Keep short status messages from triggering the hit-enter prompt.
+    -- Multiline messages trigger it anyway, so leave them intact.
+    if level == vim.log.levels.INFO and not msg:find("\n") then
+      local max_width = vim.v.echospace
+      if vim.fn.strdisplaywidth(msg) > max_width then
+        local ellipsis = "\226\128\166"
+        local chars = max_width - 1
+        local truncated
+        -- Wide characters take two cells, so drop characters until it fits.
+        repeat
+          truncated = vim.fn.strcharpart(msg, 0, chars) .. ellipsis
+          chars = chars - 1
+        until chars < 0 or vim.fn.strdisplaywidth(truncated) <= max_width
+        msg = truncated
+      end
+    end
+
+    vim.notify(msg, level, { title = "oklch-color-picker" })
+  end)
 end
 
 --- @param pattern_list_name string
